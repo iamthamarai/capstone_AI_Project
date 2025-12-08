@@ -1,1 +1,0 @@
-If the PostgreSQL migration hangs after a reboot, the fix is to manually delete all files in the '/tmp/postgres_lock/' directory and then restart the service. Do NOT delete the files if the error is 'Permission Denied.

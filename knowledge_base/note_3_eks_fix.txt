@@ -1,1 +1,0 @@
-To grant a Kubernetes Service Account in EKS access to AWS resources, you must use an IAM Role for Service Accounts (IRSA). Key dependency: The trust policy for the IAM Role MUST be updated to include the EKS cluster's OIDC Provider URL and the service account's namespace and name. If a container receives 'Access Denied,' check the IAM role's trust relationship first.

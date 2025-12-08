@@ -1,9 +1,0 @@
-# Python environment
-venv/
-__pycache__/
-
-# Local Storage & Artifacts (Crucial for RAG database)
-.chroma/
-
-# Environment Variables/Security (Crucial for PII/Secrets)
-.env
