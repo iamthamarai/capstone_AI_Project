@@ -1,0 +1,6 @@
+{
+    "thamarai_dev_session": {
+        "preferences": "Fix for EKS Service Account Access Denied: Update IAM Role trust policy with EKS OIDC Provider URL and service account details.",
+        "session_history": []
+    }
+}

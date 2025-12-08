@@ -1,0 +1,20 @@
+[
+    {
+        "query_id": "Q1",
+        "user_query": "Why is my Redis cache timing out when I run the local environment setup?",
+        "ground_truth_answer": "Your local Redis cache must use the non-standard port 9091. This issue is documented in note_1_local_dev_config.txt.",
+        "ground_truth_source_file": "note_1_local_dev_config.txt"
+    },
+    {
+        "query_id": "Q2",
+        "user_query": "My PostgreSQL migration is stalled. What's the first thing I should check?",
+        "ground_truth_answer": "The standard fix is to manually delete contents of the '/tmp/postgres_lock/' directory and then restart the service. Remember, only do this if the error is NOT 'Permission Denied.' (Source: note_2_postgres_fix.txt).",
+        "ground_truth_source_file": "note_2_postgres_fix.txt"
+    },
+    {
+        "query_id": "Q3",
+        "user_query": "I fixed the issue. Now, remind me of the key dependency when configuring an EKS service account for AWS access.",
+        "ground_truth_answer": "The **key dependency** is the **IAM Role's trust policy**. It MUST be updated to include the EKS cluster's OIDC Provider URL and the service account's namespace and name. If you receive 'Access Denied,' check the trust relationship first. (Source: note_3_eks_fix.txt).",
+        "ground_truth_source_file": "note_3_eks_fix.txt"
+    }
+]

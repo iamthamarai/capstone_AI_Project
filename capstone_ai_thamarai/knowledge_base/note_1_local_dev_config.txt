@@ -1,0 +1,1 @@
+Always use the non-standard port 9091 for the Redis cache in local dev, otherwise the CI pipeline job fails with 'connection timeout.' This was decided in the Tuesday standup. Also, the primary service URL is http://localhost:8080/api/v1.
