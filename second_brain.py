@@ -229,3 +229,26 @@ if __name__ == "__main__":
     
     test_query_q4 = "How to cook briyani using cauliflower instead of regular rice?"
     run_crew(test_query_q4)
+
+    print("\n--- DEMONSTRATION SUITE COMPLETE. ---")
+    
+    # ----------------------------------------------------
+    # --- INTERACTIVE MODE: Capture Raw User Input ---
+    # ----------------------------------------------------
+    while True:
+        print("\n=======================================================")
+        print("💡 INTERACTIVE MODE: Your Second Brain is Ready.")
+        print("=======================================================")
+        
+        user_input = input("Enter your troubleshooting query or type 'exit' to quit: \n> ")
+
+        if user_input.lower() == 'exit':
+            print("\nExiting Second Brain. Goodbye!")
+            break
+        
+        if user_input.strip():
+            print(f"\nProcessing your query: '{user_input}'...")
+            # Pass the raw user input directly to the crew runner
+            run_crew(user_input)
+        else:
+            print("Please enter a non-empty query.")
