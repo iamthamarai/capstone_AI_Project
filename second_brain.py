@@ -87,7 +87,7 @@ query_refinement_agent = Agent(
     ),
     llm=LLM,
     tools=[retrieve_user_memory], # Tool for accessing memory
-    # verbose=True,
+    verbose=True,
     allow_delegation=False,
 )
 
@@ -103,7 +103,7 @@ retrieval_agent = Agent(
     ),
     llm=LLM,
     tools=[RAG_RETRIEVAL_TOOL], 
-    # verbose=True,
+    verbose=True,
     allow_delegation=False,
 )
 
@@ -122,7 +122,7 @@ synthesis_agent = Agent(
     llm=LLM,
     output_schema=TroubleshootSolution,
     tools=[update_user_memory], # Tool for saving memory (PII Guardrail)
-    # verbose=True,
+    verbose=True,
     allow_delegation=False,
 )
 
@@ -175,7 +175,7 @@ def run_crew(user_query: str):
         agents=[query_refinement_agent, retrieval_agent, synthesis_agent],
         tasks=create_tasks(user_query),
         process=Process.sequential, # The tasks must run in sequence (A -> B -> C)
-        # verbose=True, # Essential for Langsmith/OTEL tracing
+        verbose=True, # Essential for Langsmith/OTEL tracing
     )
 
     print(f"\n\n--- Starting Second Brain Troubleshooting for: '{user_query}' ---")
