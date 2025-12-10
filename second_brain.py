@@ -7,10 +7,10 @@ from pydantic import BaseModel, Field
 
 # --- LangChain/Google/RAG Imports ---
 from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_chroma import Chroma
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain.tools.retriever import create_retriever_tool # Used to wrap the RAG object
+# from langchain.agents.toolkits.retriever import create_retriever_tool
 
 # --- Project Specific Imports ---
 from memory_tools import retrieve_user_memory, update_user_memory
@@ -27,7 +27,8 @@ load_dotenv()
 # --- LLM Setup (Gemini-2.5-pro for reasoning/tool use) ---
 LLM = ChatGoogleGenerativeAI(
     # model="gemini-2.5-pro",
-    model="gemini-2.5-flash", 
+    # model="gemini-2.5-flash",
+    model="gemini-2.5-flash-lite", 
     temperature=0.1,
     request_options={"timeout": 60.0}
 )
@@ -45,7 +46,7 @@ def get_retriever():
         persist_directory=CHROMA_PATH,
         embedding_function=EMBEDDING_MODEL
     )
-    return db.as_retriever(search_kwargs={"k": 3}) 
+    return db.as_retriever(search_kwargs={"k": 5}) 
 
 # -------------------------------------------------------------------
 # CRITICAL FIX: Wrap the Retriever into a proper Tool object
@@ -149,7 +150,14 @@ def create_tasks(user_query: str):
 
     task_synthesis = Task(
         description=(
-            "Based ONLY on the retrieved context, synthesize a clear, actionable troubleshooting solution. "
+            "Based ONLY on the retrieved context, your first action must be to FILTER out any irrelevant information. "
+            # --- CRITICAL ADJUSTMENT for Factual Queries ---
+            "CRITICAL RULE: If the retrieved context is empty or contains NO RELEVANT FACTUAL INFORMATION, "
+            "you MUST set the 'confidence_score' to 0.0 and set the 'solution_summary' to 'No relevant information was found in the knowledge base for this query.' "
+            
+            # --- NEW INSTRUCTION for Synthesis ---
+            "Otherwise, synthesize a clear, factual response from the REMAINING context. "
+            "If the query is a simple factual lookup (e.g., ID or URL), populate the JSON fields logically (e.g., set problem_summary to the request and solution_summary to the fact). "
             "The output MUST strictly contain the fields problem_summary, solution_summary, actionable_steps, source_citation, and confidence_score. "
             "Your planning process must perform the update_user_memory tool call ONCE. "
             # "Your planning process must perform the update_user_memory tool call ONCE. Use the following arguments: "
@@ -199,36 +207,36 @@ if __name__ == "__main__":
     # Run the crew
     run_crew(test_query)
 
-    print("\n\n#######################################################")
-    print("EXECUTING QUERY 2: PostgreSQL Migration Fix (Testing Synthesis)")
-    print("#######################################################")
+    # print("\n\n#######################################################")
+    # print("EXECUTING QUERY 2: PostgreSQL Migration Fix (Testing Synthesis)")
+    # print("#######################################################")
     
-    test_query_q2 = "My PostgreSQL migration is stalled. What's the first thing I should check?"
-    run_crew(test_query_q2)
+    # test_query_q2 = "My PostgreSQL migration is stalled. What's the first thing I should check?"
+    # run_crew(test_query_q2)
 
-    # ========================================================
-    # TEST CASE 2: Query 3 - Testing Memory Retrieval (Relies on Q1 and Q2 in memory)
-    # ========================================================
-    # NOTE: The memory file (user_memory.json) now contains the fix for Q1 and Q2.
-    print("\n\n#######################################################")
-    print("EXECUTING QUERY 3: EKS issue (Testing Memory & Retrieval)")
-    print("#######################################################")
+    # # ========================================================
+    # # TEST CASE 2: Query 3 - Testing Memory Retrieval (Relies on Q1 and Q2 in memory)
+    # # ========================================================
+    # # NOTE: The memory file (user_memory.json) now contains the fix for Q1 and Q2.
+    # print("\n\n#######################################################")
+    # print("EXECUTING QUERY 3: EKS issue (Testing Memory & Retrieval)")
+    # print("#######################################################")
 
-    # In a real evaluation, you might manually delete and then re-add the 
-    # memory from Q1 and Q2 to demonstrate the persistence of the 'preferences' key.
+    # # In a real evaluation, you might manually delete and then re-add the 
+    # # memory from Q1 and Q2 to demonstrate the persistence of the 'preferences' key.
     
-    test_query_q3 = "I fixed the issue. Now, remind me of the key dependency when configuring an EKS service account for AWS access."
-    run_crew(test_query_q3)
+    # test_query_q3 = "I fixed the issue. Now, remind me of the key dependency when configuring an EKS service account for AWS access."
+    # run_crew(test_query_q3)
 
-    print("\n\n#######################################################")
-    print("EXECUTING QUERY 4: how to cook briyani (Testing Memory & Retrieval)")
-    print("#######################################################")
+    # print("\n\n#######################################################")
+    # print("EXECUTING QUERY 4: how to cook briyani (Testing Memory & Retrieval)")
+    # print("#######################################################")
 
-    # In a real evaluation, you might manually delete and then re-add the 
-    # memory from Q1 and Q2 to demonstrate the persistence of the 'preferences' key.
+    # # In a real evaluation, you might manually delete and then re-add the 
+    # # memory from Q1 and Q2 to demonstrate the persistence of the 'preferences' key.
     
-    test_query_q4 = "How to cook briyani using cauliflower instead of regular rice?"
-    run_crew(test_query_q4)
+    # test_query_q4 = "How to cook briyani?"
+    # run_crew(test_query_q4)
 
     print("\n--- DEMONSTRATION SUITE COMPLETE. ---")
     

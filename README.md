@@ -96,8 +96,14 @@ The system was tested against a benchmark designed to challenge RAG Fidelity, me
     source venv/bin/activate
     ```
 2.  Install dependencies (including CrewAI, LangChain, and evaluation libraries):
+
     ```bash
-    uv pip install -r requirements.txt
+    uv pip install -U pydantic==2.5.3 langchain langchain-core langchain-community langchain-chroma langchain-google-genai crewai
+    uv pip install --upgrade opentelemetry-api opentelemetry-sdk opentelemetry-exporter-otlp
+    uv pip install 'pydantic-evals[logfire]'
+    uv pip install pydantic-evals
+    pip install sentence-transformers
+    pip install unstructured
     ```
 
 ### Running the System (Final Trace Generation)

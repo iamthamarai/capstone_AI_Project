@@ -13,7 +13,8 @@ from pydantic_evals import Case, Dataset
 from pydantic_evals.evaluators import LLMJudge
 
 # --- Configuration ---
-JUDGE_MODEL = 'gemini-2.5-flash' 
+# JUDGE_MODEL = 'gemini-2.5-pro' 
+JUDGE_MODEL = 'gemini-2.5-flash'
 
 # --- Load the Benchmark Data ---
 try:
